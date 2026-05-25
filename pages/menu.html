@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
+<title>Pinili Café — Menu</title>
+
+<style>
+
+/* RESET */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+/* BODY */
+
+body{
+    font-family:'Poppins', sans-serif;
+    background:#1d140f;
+    color:#f5e9d5;
+    overflow-x:hidden;
+}
+
+/* HEADER */
+
+header{
+    width:100%;
+    padding:25px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    position:fixed;
+    top:0;
+    z-index:999;
+    backdrop-filter:blur(10px);
+    background:rgba(24,16,11,0.45);
+}
+
+/* LOGO */
+
+.logo{
+    font-family:'Cormorant Garamond', serif;
+    font-size:32px;
+    letter-spacing:3px;
+    color:#f5e9d5;
+}
+
+/* NAV */
+
+nav{
+    display:flex;
+    gap:35px;
+}
+
+nav a{
+    text-decoration:none;
+    color:#f5e9d5;
+    font-size:15px;
+    position:relative;
+    transition:0.4s ease;
+}
+
+nav a::after{
+    content:"";
+    position:absolute;
+    left:0;
+    bottom:-6px;
+    width:0%;
+    height:2px;
+    background:#c6a27e;
+    transition:0.4s ease;
+}
+
+nav a:hover::after{
+    width:100%;
+}
+
+nav a:hover{
+    color:#d6b08c;
+}
+
+/* HERO */
+
+.menu-hero{
+    min-height:65vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:180px 20px 100px;
+
+    background:
+    linear-gradient(
+        rgba(18,12,8,0.72),
+        rgba(18,12,8,0.85)
+    ),
+    url('../images/coffee2.jpg');
+
+    background-size:cover;
+    background-position:center;
+}
+
+.menu-hero h1{
+    font-family:'Cormorant Garamond', serif;
+    font-size:95px;
+    color:#fff6eb;
+    margin-bottom:20px;
+}
+
+.menu-hero p{
+    max-width:720px;
+    color:#dbc7b1;
+    line-height:1.9;
+    font-size:17px;
+}
+
+/* MENU SECTION */
+
+.menu-wrapper{
+    background:#F3E4C9;
+    width:100vw;
+    position:relative;
+    left:50%;
+    right:50%;
+    margin-left:-50vw;
+    margin-right:-50vw;
+    padding:110px 0;
+}
+
+.menu-container{
+    width:90%;
+    max-width:1450px;
+    margin:auto;
+}
+
+/* TITLE */
+
+.menu-title{
+    text-align:center;
+    margin-bottom:70px;
+}
+
+.menu-title span{
+    color:#b8895f;
+    letter-spacing:3px;
+    font-size:13px;
+}
+
+.menu-title h2{
+    font-family:'Cormorant Garamond', serif;
+    font-size:70px;
+    color:#4a2e1d;
+    margin-top:15px;
+}
+
+/* GRID */
+
+.menu-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:35px;
+    margin-bottom:90px;
+}
+
+/* CARD */
+
+.menu-card{
+    background:#fff9f2;
+    border-radius:30px;
+    overflow:hidden;
+    transition:0.5s ease;
+    border:1px solid rgba(0,0,0,0.05);
+}
+
+.menu-card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 18px 40px rgba(0,0,0,0.12);
+}
+
+/* IMAGE */
+
+.menu-image{
+    width:100%;
+    height:300px;
+    overflow:hidden;
+}
+
+.menu-image img{
+    width:100%;
+    height:100%;
+    object-fit:contain;
+}
+
+.menu-card:hover img{
+    transform:scale(1.05);
+}
+
+/* CONTENT */
+
+.menu-content{
+    padding:30px;
+}
+
+.menu-tag{
+    color:#b8895f;
+    font-size:12px;
+    letter-spacing:2px;
+}
+
+.menu-content h3{
+    font-family:'Cormorant Garamond', serif;
+    font-size:38px;
+    color:#432919;
+    margin:15px 0 10px;
+}
+
+.menu-content p{
+    color:#7a6554;
+    line-height:1.8;
+    margin-bottom:25px;
+    font-size:15px;
+}
+
+/* PRICE */
+
+.menu-bottom{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.price{
+    font-size:20px;
+    color:#4a2e1d;
+    font-weight:600;
+}
+
+/* FOOTER */
+
+footer{
+    background:#120c08;
+    padding:70px 8% 40px;
+}
+
+.footer-container{
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:50px;
+}
+
+.footer-logo{
+    font-family:'Cormorant Garamond', serif;
+    font-size:38px;
+    color:#f5e9d5;
+    margin-bottom:15px;
+}
+
+.footer-text{
+    max-width:400px;
+    color:#c8b39e;
+    line-height:1.8;
+}
+
+.footer-links{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+}
+
+.footer-links a{
+    text-decoration:none;
+    color:#d8c2ac;
+    transition:0.3s ease;
+}
+
+.footer-links a:hover{
+    color:#ffffff;
+    transform:translateX(5px);
+}
+
+.footer-bottom{
+    border-top:1px solid rgba(255,255,255,0.08);
+    margin-top:50px;
+    padding-top:25px;
+    text-align:center;
+    color:#9f8b77;
+    font-size:14px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:992px){
+
+    .menu-grid{
+        grid-template-columns:1fr;
+    }
+
+    .menu-hero h1{
+        font-size:65px;
+    }
+
+}
+
+@media(max-width:768px){
+
+    header{
+        flex-direction:column;
+        gap:20px;
+        padding:20px;
+    }
+
+    nav{
+        gap:20px;
+        flex-wrap:wrap;
+        justify-content:center;
+    }
+
+    .menu-hero{
+        padding-top:220px;
+    }
+
+    .menu-hero h1{
+        font-size:50px;
+    }
+
+    .menu-title h2{
+        font-size:45px;
+    }
+
+    .footer-container{
+        flex-direction:column;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+
+    <div class="logo">
+        PINILI CAFÉ
+    </div>
+
+    <nav>
+
+        <a href="../index.html">Home</a>
+        <a href="../pages/about.html">About</a>
+        <a href="../pages/contact.html">Contact</a>
+        <a href="../pages/menu.html">Menu</a>
+
+    </nav>
+
+</header>
+
+<!-- HERO -->
+
+<section class="menu-hero">
+
+    <h1>Our Menu</h1>
+
+    <p>
+        Crafted slowly, served warmly —
+        a collection of comforting drinks inspired by Filipino warmth
+        and modern café culture.
+    </p>
+
+</section>
+
+<!-- MENU -->
+
+<section class="menu-wrapper">
+
+    <div class="menu-container">
+
+        <!-- COFFEE SECTION -->
+
+        <div class="menu-title">
+
+            <span>COFFEE COLLECTION</span>
+
+            <h2>Coffee Based</h2>
+
+        </div>
+
+        <div class="menu-grid">
+
+            <div class="menu-card">
+                <div class="menu-image">
+                    <img src="../images/coconut.png" alt="Dagat">
+                </div>
+
+                <div class="menu-content">
+                    <span class="menu-tag">SIGNATURE</span>
+                    <h3>Dagat</h3>
+                    <p>Shaken iced coffee with creamy coconut flavor for a smooth and refreshing tropical twist.</p>
+
+                    <div class="menu-bottom">
+                        <div class="price">₱185</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-card">
+                <div class="menu-image">
+                    <img src="../images/matcha.png" alt="Ulap">
+                </div>
+
+                <div class="menu-content">
+                    <span class="menu-tag">BEST SELLER</span>
+                    <h3>Ulap</h3>
+                    <p>Creamy matcha latte topped with light and silky cold foam for a smooth and calming sip.</p>
+
+                    <div class="menu-bottom">
+                        <div class="price">₱210</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-card">
+                <div class="menu-image">
+                    <img src="../images/ube.png" alt="Hiraya">
+                </div>
+
+                <div class="menu-content">
+                    <span class="menu-tag">CLASSIC</span>
+                    <h3>Hiraya</h3>
+                    <p>Creamy iced latte blended with sweet and velvety ube flavor in every sip.</p>
+
+                    <div class="menu-bottom">
+                        <div class="price">₱195</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-card">
+                <div class="menu-image">
+                    <img src="../images/mango.png" alt="Sinag">
+                </div>
+
+                <div class="menu-content">
+                    <span class="menu-tag">NEW</span>
+                    <h3>Sinag</h3>
+
+                    <p>Refreshing iced latte with sweet mango flavor balanced with creamy milk.</p>
+
+                    <div class="menu-bottom">
+                        <div class="price">₱205</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-card">
+                <div class="menu-image">
+                    <img src="../images/strawberry.png" alt="Rosas">
+                </div>
+
+                <div class="menu-content">
+                    <span class="menu-tag">ICED</span>
+                    <h3>Rosas</h3>
+                    <p>Smooth iced latte topped with creamy strawberry cold foam for a sweet and refreshing drink.</p>
+
+                    <div class="menu-bottom">
+                        <div class="price">₱220</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-card">
+                <div class="menu-image">
+                    <img src="../images/vietnamese.png" alt="Saigon">
+                </div>
+
+                <div class="menu-content">
+                    <span class="menu-tag">HOT/ICED</span>
+                    <h3>Saigon</h3>
+                    <p>Bold Vietnamese-style coffee sweetened with condensed milk for a rich and creamy flavor.</p>
+
+                    <div class="menu-bottom">
+                        <div class="price">₱200</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-card">
+                <div class="menu-image">
+                    <img src="../images/mocha.png" alt="Dilim">
+                </div>
+
+                <div class="menu-content">
+                    <span class="menu-tag">HOT/ICED</span>
+                    <h3>Dilim</h3>
+                    <p>Smooth cold brew mixed with rich chocolate for a bold and comforting coffee drink.</p>
+
+                    <div class="menu-bottom">
+                        <div class="price">₱190</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- NON COFFEE -->
+
+        <div class="menu-title">
+
+            <span>NON COFFEE COLLECTION</span>
+
+            <h2>Comfort Drinks</h2>
+
+        </div>
+
+        <div class="menu-grid">
+
+            <div class="menu-card">
+                <div class="menu-image">
+                    <img src="../images/matcha.png" alt="Hapay">
+                </div>
+
+                <div class="menu-content">
+                    <span class="menu-tag">HOT/ICED</span>
+                    <h3>Hapay</h3>
+                    <p>Creamy milk blended with premium matcha for a smooth and earthy flavor.</p>
+
+                    <div class="menu-bottom">
+                        <div class="price">₱195</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-card">
+                <div class="menu-image">
+                    <img src="../images/chocolate.png" alt="Harana">
+                </div>
+
+                <div class="menu-content">
+                    <span class="menu-tag">SIGNATURE</span>
+                    <h3>Harana</h3>
+                    <p>Rich and creamy hot chocolate with a comforting sweetness in every sip.</p>
+
+                    <div class="menu-bottom">
+                        <div class="price">₱180</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-card">
+                <div class="menu-image">
+                    <img src="../images/matcha berry.png" alt="Ligaya">
+                </div>
+
+                <div class="menu-content">
+                    <span class="menu-tag">ICED</span>
+                    <h3>Ligaya</h3>
+                    <p>A balanced blend of earthy matcha and sweet strawberry milk for a creamy and refreshing drink.</p>
+
+                    <div class="menu-bottom">
+                        <div class="price">₱175</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-card">
+                <div class="menu-image">
+                    <img src="../images/black currant.png" alt="Haliya">
+                </div>
+
+                <div class="menu-content">
+                    <span class="menu-tag">REFRESHING</span>
+                    <h3>Haliya</h3>
+                    <p>Fruity black currant tea mixed with refreshing calamansi for a sweet and citrusy flavor.</p>
+
+                    <div class="menu-bottom">
+                        <div class="price">₱170</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-card">
+                <div class="menu-image">
+                    <img src="../images/calamansi.png" alt="Sulyap">
+                </div>
+
+                <div class="menu-content">
+                    <span class="menu-tag">REFRESHING</span>
+                    <h3>Sulyap</h3>
+                    <p>A refreshing citrus tea with the bright and tangy flavor of calamansi.</p>
+
+                    <div class="menu-bottom">
+                        <div class="price">₱185</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-card">
+                <div class="menu-image">
+                    <img src="../images/passion fruit.png" alt="Tala">
+                </div>
+
+                <div class="menu-content">
+                    <span class="menu-tag">PREMIUM</span>
+                    <h3>Tala</h3>
+                    <p>Tropical passion fruit blended with calamansi tea for a sweet, tangy, and refreshing drink.</p>
+
+                    <div class="menu-bottom">
+                        <div class="price">₱210</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- COFFEE BEANS COLLECTION -->
+
+        <div class="menu-title">
+
+            <span>PREMIUM SELECTION</span>
+
+            <h2>Coffee Beans Collection</h2>
+
+        </div>
+
+        <div class="menu-grid">
+
+            <div class="menu-card">
+
+                <div class="menu-image">
+                    <img src="../images/arabica beans.png" alt="Arabica">
+                </div>
+
+                <div class="menu-content">
+
+                    <span class="menu-tag">NEW</span>
+
+                    <h3>Arabica</h3>
+
+                    <p>
+                        Known for its smooth, aromatic, and slightly sweet flavor with mild acidity. Commonly used in premium coffee blends.
+                    </p>
+
+                    <div class="menu-bottom">
+                        <div class="price">₱450</div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="menu-card">
+
+                <div class="menu-image">
+                    <img src="../images/espresso beans.png" alt="Espresso">
+                </div>
+
+                <div class="menu-content">
+
+                    <span class="menu-tag">LOCAL FAVORITE</span>
+
+                    <h3>Espresso</h3>
+
+                    <p>
+                        A concentrated coffee made through high-pressure extraction, delivering a bold, rich, and full-bodied flavor.
+                    </p>
+
+                    <div class="menu-bottom">
+                        <div class="price">₱420</div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="menu-card">
+
+                <div class="menu-image">
+                    <img src="../images/robusta beans.png" alt="Robusta">
+                </div>
+
+                <div class="menu-content">
+
+                    <span class="menu-tag">PREMIUM</span>
+
+                    <h3>Robusta</h3>
+
+                    <p>
+                        Stronger and more bitter than Arabica, with higher caffeine content and a bold, earthy flavor.
+                    </p>
+
+                    <div class="menu-bottom">
+                        <div class="price">₱480</div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="menu-card">
+
+                <div class="menu-image">
+                    <img src="../images/decaf beans.png" alt="Decaf">
+                </div>
+
+                <div class="menu-content">
+
+                    <span class="menu-tag">DARK ROAST</span>
+
+                    <h3>Decaf</h3>
+
+                    <p>
+                       Coffee with most of its caffeine removed while keeping the rich taste and aroma of real coffee. Perfect for a lighter coffee experience.
+                    </p>
+
+                    <div class="menu-bottom">
+                        <div class="price">₱500</div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div class="footer-container">
+
+        <div>
+
+            <div class="footer-logo">
+                PINILI CAFÉ
+            </div>
+
+            <p class="footer-text">
+                Brewed with comfort, crafted with Filipino warmth.
+            </p>
+
+        </div>
+
+        <div class="footer-links">
+
+            <a href="../index.html">Home</a>
+            <a href="../pages/about.html">About</a>
+            <a href="../pages/contact.html">Contact</a>
+            <a href="../pages/menu.html">Menu</a>
+
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        © 2026 Pinili Café — All Rights Reserved
+    </div>
+
+</footer>
+
+<!-- ORDER SECTION -->
+
+<section class="order-section">
+
+    <div class="order-container">
+
+        <div class="order-left">
+
+            <span class="order-tag">
+                ONLINE ORDER
+            </span>
+
+            <h2>
+                Order Your Favorite Drink
+            </h2>
+
+            <p>
+                Freshly brewed comfort made just for you.
+                Fill up the form below and let Pinili Café prepare your order.
+            </p>
+
+        </div>
+
+        <form class="order-form"
+              action="mailto:hello.pinilicafe@gmail.com?subject=Pinili Cafe Online Order"
+              method="POST"
+              enctype="text/plain">
+
+            <div class="input-group">
+                <label>Full Name</label>
+                <input type="text" name="Name" placeholder="Enter your name">
+            </div>
+
+            <div class="input-group">
+                <label>Email Address</label>
+                <input type="email" name="Email" placeholder="Enter your email">
+            </div>
+
+            <!-- CHECKLIST (REPLACES DROPDOWN) -->
+
+            <div class="input-group full-width">
+
+                <label>Select Items (You can choose multiple)</label>
+
+                <div class="checklist-container">
+
+                    <label class="check-item"><input type="checkbox" name="Order" value="Dagat"><span>Dagat</span></label>
+                    <label class="check-item"><input type="checkbox" name="Order" value="Ulap"><span>Ulap</span></label>
+                    <label class="check-item"><input type="checkbox" name="Order" value="Hiraya"><span>Hiraya</span></label>
+                    <label class="check-item"><input type="checkbox" name="Order" value="Sinag"><span>Sinag</span></label>
+                    <label class="check-item"><input type="checkbox" name="Order" value="Rosas"><span>Rosas</span></label>
+                    <label class="check-item"><input type="checkbox" name="Order" value="Saigon"><span>Saigon</span></label>
+                    <label class="check-item"><input type="checkbox" name="Order" value="Dilim"><span>Dilim</span></label>
+
+                    <label class="check-item"><input type="checkbox" name="Order" value="Hapay"><span>Hapay</span></label>
+                    <label class="check-item"><input type="checkbox" name="Order" value="Harana"><span>Harana</span></label>
+                    <label class="check-item"><input type="checkbox" name="Order" value="Ligaya"><span>Ligaya</span></label>
+                    <label class="check-item"><input type="checkbox" name="Order" value="Haliya"><span>Haliya</span></label>
+                    <label class="check-item"><input type="checkbox" name="Order" value="Sulyap"><span>Sulyap</span></label>
+                    <label class="check-item"><input type="checkbox" name="Order" value="Tala"><span>Tala</span></label>
+
+                    <label class="check-item"><input type="checkbox" name="Order" value="Arabica Beans"><span>Arabica Beans</span></label>
+                    <label class="check-item"><input type="checkbox" name="Order" value="Espresso Beans"><span>Espresso Beans</span></label>
+                    <label class="check-item"><input type="checkbox" name="Order" value="Robusta Beans"><span>Robusta Beans</span></label>
+                    <label class="check-item"><input type="checkbox" name="Order" value="Decaf Beans"><span>Decaf Beans</span></label>
+
+                </div>
+
+            </div>
+
+            <div class="input-group">
+                <label>Quantity</label>
+                <input type="number" name="Quantity" placeholder="1">
+            </div>
+
+            <div class="input-group">
+                <label>Special Request</label>
+                <textarea name="Request" placeholder="Less sugar, extra ice, etc."></textarea>
+            </div>
+
+            <button type="submit" class="order-btn">
+                Submit Order
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+<style>
+
+/* ORDER SECTION */
+
+.order-section{
+    background:#1b120d;
+    padding:90px 8%;
+}
+
+.order-container{
+    max-width:1300px;
+    margin:auto;
+    background:#f7efe5;
+    border-radius:35px;
+    padding:60px;
+    display:grid;
+    grid-template-columns:1fr 1.2fr;
+    gap:60px;
+    align-items:start;
+    box-shadow:0 20px 40px rgba(0,0,0,0.18);
+}
+
+.order-tag{
+    color:#b8895f;
+    letter-spacing:3px;
+    font-size:13px;
+}
+
+.order-left h2{
+    font-family:'Cormorant Garamond', serif;
+    font-size:60px;
+    color:#432919;
+    margin:18px 0;
+    line-height:1.1;
+}
+
+.order-left p{
+    color:#6f5848;
+    line-height:1.9;
+    max-width:500px;
+}
+
+.order-form{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:22px;
+}
+
+.input-group{
+    display:flex;
+    flex-direction:column;
+}
+
+.input-group label{
+    margin-bottom:10px;
+    color:#432919;
+    font-size:14px;
+    font-weight:500;
+}
+
+.input-group input,
+.input-group textarea{
+    background:#efe4d7;
+    border:none;
+    outline:none;
+    padding:16px 18px;
+    border-radius:16px;
+    font-family:'Poppins', sans-serif;
+    color:#432919;
+    font-size:14px;
+}
+
+.input-group textarea{
+    min-height:140px;
+    resize:none;
+}
+
+/* CHECKLIST */
+
+.checklist-container{
+    background:#efe4d7;
+    border-radius:16px;
+    padding:20px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+    max-height:260px;
+    overflow-y:auto;
+}
+
+.check-item{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-size:14px;
+    color:#432919;
+}
+
+.check-item input{
+    width:18px;
+    height:18px;
+    accent-color:#432919;
+}
+
+.full-width{
+    grid-column:span 2;
+}
+
+.order-btn{
+    grid-column:span 2;
+    border:none;
+    padding:18px;
+    border-radius:18px;
+    background:#432919;
+    color:#fff;
+    font-size:15px;
+    letter-spacing:1px;
+    cursor:pointer;
+    transition:0.4s ease;
+}
+
+.order-btn:hover{
+    background:#b8895f;
+    transform:translateY(-3px);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:992px){
+
+    .order-container{
+        grid-template-columns:1fr;
+        padding:40px;
+    }
+
+    .order-left h2{
+        font-size:48px;
+    }
+}
+
+@media(max-width:768px){
+
+    .order-container{
+        padding:35px;
+    }
+
+    .order-form{
+        grid-template-columns:1fr;
+    }
+
+    .full-width,
+    .order-btn{
+        grid-column:span 1;
+    }
+
+    .checklist-container{
+        grid-template-columns:1fr;
+    }
+
+    .order-left h2{
+        font-size:40px;
+    }
+
+}
+
+@media(max-width:768px){
+
+    .order-section{
+        padding:60px 5%;
+    }
+
+    .order-container{
+        padding:25px;
+        border-radius:20px;
+    }
+
+    .order-form{
+        grid-template-columns:1fr;
+    }
+
+    .checklist-container{
+        grid-template-columns:1fr;
+        max-height:220px;
+    }
+
+    .input-group input,
+    .input-group textarea{
+        font-size:13px;
+        padding:14px;
+    }
+
+    .order-left h2{
+        font-size:38px;
+    }
+
+    .order-btn{
+        width:100%;
+    }
+}
+
+</style>
+
+</body>
+</html>

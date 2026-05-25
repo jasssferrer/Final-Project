@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
+<title>Pinili Café — About Us</title>
+
+<style>
+
+/* RESET */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+/* BODY */
+
+body{
+    font-family:'Poppins', sans-serif;
+    background:#1d140f;
+    color:#f5e9d5;
+    overflow-x:hidden;
+}
+
+/* HEADER */
+
+header{
+    width:100%;
+    padding:25px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    position:fixed;
+    top:0;
+    z-index:999;
+    backdrop-filter:blur(10px);
+    background:rgba(24,16,11,0.4);
+}
+
+/* LOGO */
+
+.logo{
+    font-family:'Cormorant Garamond', serif;
+    font-size:32px;
+    letter-spacing:3px;
+    color:#f5e9d5;
+}
+
+/* NAV */
+
+nav{
+    display:flex;
+    gap:35px;
+}
+
+nav a{
+    text-decoration:none;
+    color:#f5e9d5;
+    font-size:15px;
+    transition:0.4s ease;
+    position:relative;
+}
+
+nav a::after{
+    content:"";
+    position:absolute;
+    left:0;
+    bottom:-6px;
+    width:0%;
+    height:2px;
+    background:#c6a27e;
+    transition:0.4s ease;
+}
+
+nav a:hover::after{
+    width:100%;
+}
+
+nav a:hover{
+    color:#d6b08c;
+}
+
+/* HERO */
+
+.about-hero{
+    min-height:80vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:180px 20px 100px;
+
+    background:
+    linear-gradient(
+        rgba(18,12,8,0.75),
+        rgba(18,12,8,0.85)
+    ),
+    url('../images/coffee1.jpg');
+
+    background-size:cover;
+    background-position:center;
+}
+
+.about-hero h1{
+    font-family:'Cormorant Garamond', serif;
+    font-size:90px;
+    color:#fff6eb;
+    margin-bottom:25px;
+}
+
+.about-hero p{
+    max-width:800px;
+    font-size:18px;
+    line-height:1.9;
+    color:#dbc7b1;
+}
+
+/* STORY SECTION */
+
+.story-wrapper{
+    background:#F3E4C9;
+    width:100vw;
+    position:relative;
+    left:50%;
+    right:50%;
+    margin-left:-50vw;
+    margin-right:-50vw;
+    padding:100px 0;
+}
+
+.story-container{
+    width:90%;
+    max-width:1400px;
+    margin:auto;
+    display:flex;
+    gap:50px;
+    align-items:center;
+}
+
+/* IMAGE */
+
+.story-image{
+    flex:1;
+}
+
+.story-image img{
+    width:100%;
+    border-radius:30px;
+    box-shadow:0 15px 40px rgba(0,0,0,0.15);
+    transition:0.5s ease;
+}
+
+.story-image img:hover{
+    transform:scale(1.02);
+}
+
+/* TEXT */
+
+.story-text{
+    flex:1;
+}
+
+.story-text span{
+    color:#b8895f;
+    letter-spacing:2px;
+    font-size:13px;
+}
+
+.story-text h2{
+    font-family:'Cormorant Garamond', serif;
+    font-size:65px;
+    color:#4a2e1d;
+    margin:20px 0;
+    line-height:1.1;
+}
+
+.story-text p{
+    color:#6e5645;
+    line-height:2;
+    font-size:16px;
+    margin-bottom:25px;
+    text-align: justify;
+}
+
+/* VALUES */
+
+.values-section{
+    padding:110px 8%;
+}
+
+.values-title{
+    text-align:center;
+    margin-bottom:60px;
+}
+
+.values-title h2{
+    font-family:'Cormorant Garamond', serif;
+    font-size:65px;
+    margin-bottom:15px;
+}
+
+.values-title p{
+    color:#cbb8a5;
+}
+
+/* CARDS */
+
+.values-cards{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:35px;
+}
+
+.value-card{
+    background:rgba(255,255,255,0.05);
+    padding:45px 35px;
+    border-radius:30px;
+    transition:0.5s ease;
+    border:1px solid rgba(255,255,255,0.06);
+}
+
+.value-card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 15px 35px rgba(0,0,0,0.2);
+}
+
+.value-card h3{
+    font-family:'Cormorant Garamond', serif;
+    font-size:38px;
+    margin:20px 0;
+    color:#fff5e8;
+    text-align: center;
+}
+
+.value-card p{
+    color:#cbb8a5;
+    line-height:1.9;
+    text-align: justify;
+}
+
+/* FOOTER */
+
+footer{
+    background:#120c08;
+    padding:70px 8% 40px;
+}
+
+.footer-container{
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:50px;
+}
+
+.footer-logo{
+    font-family:'Cormorant Garamond', serif;
+    font-size:38px;
+    color:#f5e9d5;
+    margin-bottom:15px;
+}
+
+.footer-text{
+    max-width:400px;
+    color:#c8b39e;
+    line-height:1.8;
+}
+
+.footer-links{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+}
+
+.footer-links a{
+    text-decoration:none;
+    color:#d8c2ac;
+    transition:0.3s ease;
+}
+
+.footer-links a:hover{
+    color:#ffffff;
+    transform:translateX(5px);
+}
+
+.footer-bottom{
+    border-top:1px solid rgba(255,255,255,0.08);
+    margin-top:50px;
+    padding-top:25px;
+    text-align:center;
+    color:#9f8b77;
+    font-size:14px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:992px){
+
+    .story-container{
+        flex-direction:column;
+    }
+
+    .values-cards{
+        grid-template-columns:1fr;
+    }
+
+    .about-hero h1{
+        font-size:60px;
+    }
+
+}
+
+@media(max-width:768px){
+
+    header{
+        flex-direction:column;
+        gap:20px;
+        padding:20px;
+    }
+
+    nav{
+        gap:20px;
+        flex-wrap:wrap;
+        justify-content:center;
+    }
+
+    .about-hero{
+        padding-top:220px;
+    }
+
+    .about-hero h1{
+        font-size:48px;
+    }
+
+    .story-text h2{
+        font-size:45px;
+    }
+
+    .values-title h2{
+        font-size:45px;
+    }
+
+    .footer-container{
+        flex-direction:column;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+
+    <div class="logo">
+        PINILI CAFÉ
+    </div>
+
+    <nav>
+
+        <a href="../index.html">Home</a>
+        <a href="../pages/about.html">About</a>
+        <a href="../pages/contact.html">Contact</a>
+        <a href="../pages/menu.html">Menu</a>
+
+    </nav>
+
+</header>
+
+<!-- HERO -->
+
+<section class="about-hero">
+
+    <h1>About Us</h1>
+
+    <p>
+        Pinili Café was built from a simple idea —
+        that coffee tastes better when shared with warmth,
+        comfort, and a little piece of home.
+    </p>
+
+</section>
+
+<!-- STORY -->
+
+<section class="story-wrapper">
+
+    <div class="story-container">
+
+        <div class="story-image">
+
+            <img src="../images/owners.png" alt="Pinili Café — Owners">
+
+        </div>
+
+        <div class="story-text">
+
+            <span>OUR STORY</span>
+
+            <h2>
+                Every cup tells a quiet story.
+            </h2>
+
+            <p>
+                At Pinili Café, our story began with three college best friends — Chastine, Jasmin, and Justin — brought together by late-night study sessions, meaningful conversations, and a shared love for coffee. What started as a simple dream soon became a passion-driven business dedicated to creating a warm and welcoming space for every coffee lover.
+            </p>
+
+            <p>
+                Inspired by the rich flavors of locally sourced beans, we established Pinili Café to support local farmers while serving handcrafted coffee made with care and purpose. Every cup we make reflects our friendship, passion, and commitment to bringing people together through quality coffee and genuine connections.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- VALUES -->
+
+<section class="values-section">
+
+    <div class="values-title">
+
+        <h2>What We Believe</h2>
+
+        <p>
+            The heart behind every drink we serve.
+        </p>
+
+    </div>
+
+    <div class="values-cards">
+
+        <div class="value-card">
+
+            <h3>Warmth</h3>
+
+            <p>
+                We believe cafés should feel like home —
+                calm, welcoming, and comforting for everyone.
+            </p>
+
+        </div>
+
+        <div class="value-card">
+
+            <h3>Craft</h3>
+
+            <p>
+                Every drink is thoughtfully made using carefully chosen
+                ingredients and rich flavors people can come back to.
+            </p>
+
+        </div>
+
+        <div class="value-card">
+
+            <h3>Connection</h3>
+
+            <p>
+                More than coffee, we value the conversations,
+                memories, and quiet moments shared inside our café.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div class="footer-container">
+
+        <div>
+
+            <div class="footer-logo">
+                PINILI CAFÉ
+            </div>
+
+            <p class="footer-text">
+                Brewed with comfort, crafted with Filipino warmth.
+            </p>
+
+        </div>
+
+        <div class="footer-links">
+
+            <a href="../index.html">Home</a>
+            <a href="../pages/about.html">About</a>
+            <a href="../pages/contact.html">Contact</a>
+            <a href="../pages/menu.html">Menu</a>
+
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        © 2026 Pinili Café — All Rights Reserved
+    </div>
+
+</footer>
+
+</body>
+</html>
